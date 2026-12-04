@@ -17,6 +17,11 @@ import { join } from 'node:path';
 
 const ENTRY = `SOL lands Dec 5 near $64, inside a $62–$66 range: after Dec 3 washout to $62.35, the bounce keeps failing at $70 and SOL is down ~29% in a month, so sellers still control the tape and the bounce fades back toward the lows. A daily close above $70 invalidates it, reclaiming the breakdown level.`;
 
+// Gate: the competition requires a short call of 1-300 characters.
+if (ENTRY.length < 1 || ENTRY.length > 300) {
+  throw new Error(`entry is ${ENTRY.length} chars, outside the 1-300 gate`);
+}
+
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 mkdirSync(out, { recursive: true });
 writeFileSync(join(out, 'entry.txt'), ENTRY, 'utf8');
